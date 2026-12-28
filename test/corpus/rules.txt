@@ -1,0 +1,119 @@
+================
+Simple rule
+================
+
+ext txt = cat "$@"
+
+----
+
+(source_file
+  (rule
+    (conditions
+      (condition_expression
+        (binary_condition_expression
+          (binary_condition_identifier)
+          (identifier))))
+    (command_list
+      (command
+        (word
+          (identifier))
+        (word
+          (string))))))
+
+================
+Conditions and trailing comment
+================
+
+ext md, X, flag f = editor --write "$@"  # markdown
+
+----
+
+(source_file
+  (rule
+    (conditions
+      (condition_expression
+        (binary_condition_expression
+          (binary_condition_identifier)
+          (identifier)))
+      (condition_expression
+        (unary_condition_identifier))
+      (condition_expression
+        (binary_condition_expression
+          (binary_condition_identifier)
+          (identifier))))
+    (command_list
+      (command
+        (word
+          (identifier))
+        (word
+          (identifier))
+        (word
+          (string))))
+    (comment)))
+
+================
+Negation and ask
+================
+
+!ext png, label image = ask
+
+----
+
+(source_file
+  (rule
+    (conditions
+      (condition_expression
+        (condition_negation)
+        (binary_condition_expression
+          (binary_condition_identifier)
+          (identifier)))
+      (condition_expression
+        (binary_condition_expression
+          (binary_condition_identifier)
+          (identifier))))
+    (command_list
+      (ask))))
+
+================
+Leading comment and semicolons
+================
+
+# leading note
+
+ext log, has grep = less "$@"; echo done
+
+----
+
+(source_file
+  (comment)
+  (rule
+    (conditions
+      (condition_expression
+        (binary_condition_expression
+          (binary_condition_identifier)
+          (identifier)))
+      (condition_expression
+        (binary_condition_expression
+          (binary_condition_identifier)
+          (identifier))))
+    (command_list
+      (command
+        (word
+          (identifier))
+        (word
+          (string))
+        (word
+          (identifier))
+        (word
+          (identifier))))))
+
+================
+Ask rejects arguments
+:error
+================
+
+terminal = ask extra
+
+----
+
+:error
